@@ -1,0 +1,150 @@
+# Article Metrics Template
+# Copy this file to: ~/Dev/obsidian/{账号文件夹}/articles/{日期}-{标题}/metrics.yaml
+# 账号文件夹: 10_在悉尼和稀泥 (james-cn), 11_BuildWithJames (james-en), 12_妈妈在读 (mom-reading-club)
+
+# === 发布信息 ===
+published:
+  wechat:        # 2026-01-15 20:00
+  x:             # 2026-01-16 10:00
+  xiaohongshu:   # 2026-01-16 12:00
+  linkedin:      # 2026-01-16 14:00
+
+# === 微信公众号 ===
+wechat:
+  d1:
+    recorded_at:
+    reads:
+    likes:
+    comments:
+    shares:
+    favorites:
+    read_rate:      # = reads / followers
+    share_rate:     # = shares / reads
+  # d7:
+  #   recorded_at:
+  #   reads:
+  #   likes:
+  #   comments:
+  #   shares:
+  #   favorites:
+
+# === X (Twitter) ===
+x:
+  d1:
+    recorded_at:
+    impressions:
+    likes:
+    replies:
+    reposts:
+    quotes:
+    bookmarks:
+    profile_visits:
+    new_followers:
+    engagement_rate:   # = (likes+replies+reposts) / impressions
+  # d7:
+  #   recorded_at:
+  #   impressions:
+  #   likes:
+  #   replies:
+  #   reposts:
+  #   quotes:
+  #   bookmarks:
+
+# === 小红书 ===
+xiaohongshu:
+  d1:
+    recorded_at:
+    views:
+    likes:
+    comments:
+    favorites:
+    shares:
+    new_followers:
+    # 五维图（从创作者后台「笔记分析」获取）
+    pentagon:
+      cover_ctr:           # 封面点击率 (%)
+      engagement_score:    # 互动数 (0-100)
+      follower_growth:     # 涨粉数 (0-100)
+      avg_watch_duration:  # 平均观看时长 (秒)
+      content_richness:    # 内容丰富度 (0-100)
+    # 流量来源（从「流量分析」获取）
+    traffic_source:
+      discover:    # 发现页 (%)
+      search:      # 搜索 (%)
+      follow:      # 关注 (%)
+      other:       # 其他 (%)
+  # d7:
+  #   recorded_at:
+  #   views:
+  #   likes:
+  #   comments:
+  #   favorites:
+  #   shares:
+  #   new_followers:
+  #   pentagon:
+  #     cover_ctr:
+  #     engagement_score:
+  #     follower_growth:
+  #     avg_watch_duration:
+  #     content_richness:
+
+# === LinkedIn ===
+linkedin:
+  d1:
+    recorded_at:
+    impressions:
+    reactions:
+    comments:
+    reposts:
+    clicks:
+  # d7:
+  #   recorded_at:
+  #   impressions:
+  #   reactions:
+  #   comments:
+  #   reposts:
+  #   clicks:
+
+# === 内容标签 ===
+tags:
+  topic:        # 职场/AI/创业/育儿/情感/效率/...
+  emotion:      # 焦虑共鸣/希望激励/愤怒共情/好奇驱动/恐惧预警/...
+  format:       # 原创观点/案例分析/方法论/故事/清单/问答/...
+  hook_type:    # 反常识/数字/问句/痛点/争议/秘密/对比/...
+
+# === 表现分析 ===
+analysis:
+  best_platform:
+  worst_platform:
+
+  # 各平台诊断（参考 review-guide.md 诊断决策树）
+  diagnosis:
+    wechat:
+      rating:          # ⭐-⭐⭐⭐⭐⭐
+      problem:         # 主要问题（如：阅读率低）
+      root_cause:      # 根本原因（如：标题缺乏好奇缺口）
+    x:
+      rating:
+      problem:
+      root_cause:
+    xiaohongshu:
+      rating:
+      strength:        # 或优势（如：收藏率高）
+      reason:
+    linkedin:
+      rating:
+      problem:
+      root_cause:
+
+  # 改善行动
+  actions:
+    immediate: []      # 下一篇立即应用
+    experiment: []     # 待测试验证
+    avoid: []          # 避免重复的错误
+
+  # 值得写入 learned-patterns.md 的规律
+  patterns_to_add: []
+  # 格式：
+  # - category: "标题偏好"
+  #   pattern: "反常识标题阅读率高 30%"
+  #   evidence: "本篇数据"

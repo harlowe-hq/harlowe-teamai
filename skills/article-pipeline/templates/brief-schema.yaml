@@ -1,0 +1,94 @@
+# brief.yaml — Central Pipeline State
+# Location: {article_path}/brief.yaml
+# This file is read/written by every phase. It enables resume, independent skill invocation, and telemetry.
+
+pipeline:
+  version: "2.1"
+  started_at: ""                    # ISO 8601 with timezone
+  updated_at: ""                    # Updated at each phase save
+  current_phase: ""                 # Last completed phase ID (e.g. "phase_1.5")
+  status: "in_progress"            # in_progress | paused | completed
+  mode: "deep"                     # quick | deep | research
+  display_language: "zh"           # zh | en — UI language for the pipeline
+  duration_min: null               # Filled at completion
+
+content:
+  topic: ""
+  final_title: ""
+  slug: ""                          # URL-safe slug for folder naming
+  article_type: "default"          # default | biography | emotional-narrative
+  language: "zh"                   # zh | en
+  word_count: null                 # Filled after draft
+
+brand:
+  selected: null                   # Brand file name (e.g. "_template.md") or null
+  account_folder: ""               # e.g. "my-account"
+  article_path: ""                 # Full path to article output folder
+
+brief:
+  core_thesis: ""
+  contrarian_angle: ""
+  target_emotion:
+    type: ""                       # From 12 emotion triggers
+    intensity: 0                   # 1-10
+  angles_to_avoid: []
+  must_include_points: []
+  fact_check_notes: []             # Populated by Phase 1.6
+  research_findings: []            # Populated by Phase 1.7
+  strategy_4d:
+    philosophy: ""
+    psychology: ""
+    communication: ""
+    sociology: ""
+
+diagnosis:
+  content_form: ""                 # Recommended form (article/short-video/carousel/etc)
+  material_score: 0                # 0-5 (dimensions with available material)
+  material_inventory:
+    impact_data: []                # Available data points with impact
+    transformation_stories: []     # Before/after stories
+    quotable_lines: []             # Standalone memorable insights
+    authority_signals: []          # Named authorities, institutions, results
+    pain_points: []                # Target audience anxieties, common mistakes
+  topic_scope: ""                  # narrow | balanced | broad
+  cognitive_gap: ""                # none | poor | good (competitor coverage)
+  verdict: ""                      # proceed | caution | stop
+  strongest_materials: []          # Ranked list for hook generation
+
+hook:
+  original_opening: ""             # First sentences before optimization
+  selected_hook: ""                # Final selected opening
+  hook_type: ""                    # show_results | data_impact | contrast | quotable | authority | suspense
+  method: ""                       # extraction | augmentation | suspense
+  alternatives_count: 0            # Total hook alternatives generated
+
+research:
+  executed: false
+  materials: []                    # URLs provided by user
+  notebook_id: null               # NotebookLM ID if used
+  report_path: null               # Path to research.md
+
+revisions:
+  count: 0
+  max: 3
+  score_threshold: 9.0
+  scores: []
+  # Each entry: {round: N, score: X.X, timestamp: "ISO8601", key_feedback: "..."}
+
+artifacts:
+  draft_versions: []              # ["draft-v1.md", "draft-v2.md"]
+  eval_reports: []                # ["eval-v1.md", "eval-v2.md"]
+  index_md: false
+  diagnosis_md: false
+  research_md: false
+  fact_check_md: false
+  prompts_json: false
+  images_generated: 0
+  platform_versions: []           # ["wechat.md", "x-cn.md", ...]
+  cover_titles: false
+  promotion_md: false
+
+publishing:
+  target_platforms: []            # ["wechat", "xhs", "x", "linkedin", "substack", "weibo"]
+  version_scope: null             # single | chinese | english | all
+  published: {}                   # {wechat: "2026-03-21T20:00:00", x: "2026-03-21T21:00:00"}

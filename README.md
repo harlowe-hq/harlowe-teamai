@@ -6,7 +6,9 @@ Harlowe 团队共享的 AI Skills、工作方法与参考资料。适用于销�
 
 适合销售、市场、电商、内容、设计等同事。**无需安装 Node.js、Git、GitHub CLI 或 TeamAI，也无需仓库邀请。** 使用的 AI 工具需要支持安装本地 Skills。
 
-1. 点击 [下载 Harlowelife Skill 安装包](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/guide-harlowelife-commercial.zip)。
+1. 按工作需要下载安装包：
+   - [Harlowelife 品牌与商业 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/guide-harlowelife-commercial.zip)：品牌、产品、销售和内容规范。
+   - [Writing Workflow 2.1.0 完整包](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/writing-workflow-2.1.0.zip)：选题、写作、评审、标题和多平台版本；这是多 Skill 合集，按下方专门说明安装。
 2. 在 AI 工具的 Skills / 技能管理页面，使用“安装”或“导入”入口选择这个 ZIP。不同工具入口不同；支持 ZIP 导入的工具可直接导入，要求文件夹的工具先解压，再选择完整的 `guide-harlowelife-commercial` 文件夹。
 3. 安装后按工具提示重新开启会话，发送下面这句话验证：
 
@@ -57,7 +59,7 @@ Harlowe 团队共享的 AI Skills、工作方法与参考资料。适用于销�
    缺少时指导我安装；需要登录时指导我在浏览器授权。
 4. 默认在当前工作文件夹配置；若需要整台电脑使用，再让我选择。
 5. 执行 teamai pull、teamai list skills 和 teamai doctor，
-   确认 guide-harlowelife-commercial 已安装。
+   确认需要的 guide-harlowelife-commercial、article-pipeline 和 cover-title 已安装。
 6. 检查当前工具的启动钩子，告诉我是否能自动同步、是否还需信任或启用。
 
 请帮我执行配置，需要我操作时清楚说明。
@@ -82,13 +84,15 @@ teamai doctor
 teamai init https://github.com/harlowe-hq/harlowe-teamai --scope user
 ```
 
-初始化时选择自己使用的 AI 工具。同步列表应出现 `guide-harlowelife-commercial`，且诊断没有阻止该工具工作的错误。初始化本身不复制资源，需要执行 `teamai pull` 或在支持启动钩子的工具中开启新会话。
+初始化时选择自己使用的 AI 工具。同步列表应出现 `guide-harlowelife-commercial`、`article-pipeline` 和 `cover-title`，且诊断没有阻止该工具工作的错误。初始化本身不复制资源，需要执行 `teamai pull` 或在支持启动钩子的工具中开启新会话。
 
 如果出现成员登记写入失败，但提示本机已配置，先执行 `teamai pull` 检查资源同步；直接向公司仓库提交修改时，再联系维护人开通写权限。
 
 ## 3. 日常怎么用
 
-目前提供的 Skill 是 [Harlowelife 品牌与商业共识](skills/guide-harlowelife-commercial/SKILL.md)，名称为 `guide-harlowelife-commercial`。包含品牌定位、用户、产品、销售、内容审美、数据证据和路线参考。
+### Harlowelife 品牌与商业共识
+
+[Harlowelife 品牌与商业共识](skills/guide-harlowelife-commercial/SKILL.md)，名称为 `guide-harlowelife-commercial`。包含品牌定位、用户、产品、销售、内容审美、数据证据和路线参考。
 
 导入 Skill 或完成 TeamAI 同步后，按工具提示重新开启会话。日常直接向 AI 提任务，不需要每次使用 `/teamai`：
 
@@ -118,6 +122,50 @@ teamai init https://github.com/harlowe-hq/harlowe-teamai --scope user
 ```
 
 AI 会按任务读取相关参考文件，同事无需读完所有资料。当前资料基线为 **2026-11-11，版本 1.0**；报价、上市状态和技术主张需结合最新依据核实。需要分析实际业务数据时，另行提供资料或授权相应业务工具。
+
+### Writing Workflow 2.1.0：文章写作流水线
+
+从选题、策略、素材诊断到写作、开头优化、质量评审和多平台改写，支持保存进度与继续任务。两个主入口为 `article-pipeline`（文章流水线）和 `cover-title`（封面文案与内容标题）。
+
+**普通同事安装：**下载上面的完整包并解压。它不是单个 Skill，不能保证在技能页面一次导入整个 ZIP。把解压后的文件夹交给支持本地文件操作的 AI，发送：
+
+```text
+请帮我安装 writing-workflow 2.1.0，先查看包内 README 和目录，不直接运行安装脚本。
+把 article-pipeline-skill 安装为 article-pipeline，
+把 cover-title-skill 安装为 cover-title，
+并从 vendor 中安装 chinese-viral-writer、content-eval、find-topic、humanizer-zh 四个必需依赖。
+保留各 Skill 的全部文件；遇到同名已安装版本先告诉我，不直接覆盖。
+请让我选择文章保存目录，并完成配置中的 {OUTPUT_ROOT} 路径替换。
+先检查写作能力即可，配图和发布功能等需要时再配置。
+```
+
+工具仅支持单 Skill 导入时，分别将两个主 Skill 文件夹打包导入，再导入 `vendor/` 中上述四个依赖 ZIP。没有 Skills 功能的网页工具不能直接执行这套完整流水线。
+
+**TeamAI 自动同步用户：**执行 `teamai pull` 后重新开启会话。仓库已提供两个主 Skill 和上述四个必需依赖；先告诉 AI 文章保存目录，完成 `{OUTPUT_ROOT}` 的本地配置。已有同名本地 Skill 时 TeamAI 可能保留原版本，请检查同步提示。
+
+**写一篇文章：**
+
+```text
+使用 article-pipeline，按中文界面开始。
+主题：如何为家庭书房选择合适的照明
+目标读者：经常在家阅读和办公的人
+平台：公众号、小红书
+文章保存目录：[填写自己的文件夹]
+先完成文章草稿，事实不明确时标出待核项；发布前让我审核确认。
+```
+
+**只优化标题：**
+
+```text
+使用 cover-title，为下面的文章生成小红书和 Instagram 的封面文案与内容标题，各给三组：
+[粘贴文章]
+```
+
+需要 Harlowelife 品牌背景时，可同时要求参考 `guide-harlowelife-commercial`。品牌资料与写作流程分别安装后配合使用。
+
+配图、联网研究、翻译及各平台发布需要相应可选 Skill、运行环境和账号授权；安装写作包不等于已连接发布账号。完整包保留了上游 `vendor/` 依赖、工作流文件和安装脚本，当前 TeamAI 仅自动分发两个主 Skill 及四个必需依赖，不自动安装所有可选功能。
+
+更多模式、依赖和配置见 [上游使用说明（2.1.0 原文）](docs/writing-workflow-upstream-2.1.0.md)。当前仅完成文件导入与结构验证，未验证所有配图或发布平台的实际执行。
 
 ## 4. 团队资源更新后怎么同步
 

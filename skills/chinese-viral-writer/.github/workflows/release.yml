@@ -1,0 +1,46 @@
+name: Package and Release Skill
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package Skill
+        run: |
+          # 创建临时目录
+          mkdir -p dist
+          mkdir -p chinese-viral-writer
+
+          # 复制 skill 文件
+          cp SKILL.md chinese-viral-writer/
+          cp -r references chinese-viral-writer/
+
+          # 打包为 .skill 文件（zip 格式）
+          cd chinese-viral-writer && zip -r ../dist/chinese-viral-writer.skill . && cd ..
+
+          # 清理
+          rm -rf chinese-viral-writer
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chinese-viral-writer-skill
+          path: dist/chinese-viral-writer.skill
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/chinese-viral-writer.skill
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
