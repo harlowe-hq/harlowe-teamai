@@ -9,7 +9,8 @@ Harlowe 团队共享的 AI Skills、工作方法与参考资料。适用于销�
 1. 按工作需要下载安装包：
    - [Harlowelife 品牌与商业 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/guide-harlowelife-commercial.zip)：品牌、产品、销售和内容规范。
    - [Writing Workflow 2.1.0 完整包](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/writing-workflow-2.1.0.zip)：选题、写作、评审、标题和多平台版本；这是多 Skill 合集，按下方专门说明安装。
-2. 在 AI 工具的 Skills / 技能管理页面，使用“安装”或“导入”入口选择这个 ZIP。不同工具入口不同；支持 ZIP 导入的工具可直接导入，要求文件夹的工具先解压，再选择完整的 `guide-harlowelife-commercial` 文件夹。
+   - [写作审稿 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/writing-clarity-review.zip)：按宝玉帖子的方法检查价值、清晰度与作者声音，默认只挑问题、不代写。
+2. 在 AI 工具的 Skills / 技能管理页面，使用“安装”或“导入”入口选择这个 ZIP。不同工具入口不同；支持 ZIP 导入的工具可直接导入，要求文件夹的工具先解压，再选择对应的完整 Skill 文件夹；Writing Workflow 合集按下方专门说明安装。
 3. 安装后按工具提示重新开启会话，发送下面这句话验证：
 
 ```text
@@ -166,6 +167,20 @@ AI 会按任务读取相关参考文件，同事无需读完所有资料。当�
 配图、联网研究、翻译及各平台发布需要相应可选 Skill、运行环境和账号授权；安装写作包不等于已连接发布账号。完整包保留了上游 `vendor/` 依赖、工作流文件和安装脚本，当前 TeamAI 仅自动分发两个主 Skill 及四个必需依赖，不自动安装所有可选功能。
 
 更多模式、依赖和配置见 [上游使用说明（2.1.0 原文）](docs/writing-workflow-upstream-2.1.0.md)。当前仅完成文件导入与结构验证，未验证所有配图或发布平台的实际执行。
+
+### 写作审稿：清晰度与作者声音
+
+[writing-clarity-review](skills/writing-clarity-review/SKILL.md) 根据[宝玉的帖子](https://x.com/dotey/status/2130503882073665827)及其引用的 Addy Osmani 文章整理，默认指出套话、论证缺口和模糊表达，不替作者重写；也支持按要求重排段落、轻量清理语音转写。独立使用即可，无需安装写作工作流或额外依赖。
+
+普通同事下载上方 ZIP，按单个 Skill 导入；TeamAI 用户执行 `teamai pull` 后重新开启会话。
+
+```text
+使用 writing-clarity-review，检查下面这篇文章是否对读者有价值、逻辑清楚、保留我的观点。
+请引用具体问题位置并给修改动作，只挑问题，不要重写全文：
+[粘贴稿件]
+```
+
+调整结构时可说“只调整段落顺序，保留我的措辞”；清理口述稿时可说“只删重复口水话、调整断句，不补写经历或数据”。可以在 `article-pipeline` 完成初稿后调用它复审。
 
 ## 4. 团队资源更新后怎么同步
 

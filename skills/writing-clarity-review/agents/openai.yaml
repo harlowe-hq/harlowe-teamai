@@ -1,0 +1,4 @@
+interface:
+  display_name: "写作审稿：清晰度与作者声音"
+  short_description: "检查文章的读者价值、套话与逻辑缺口，按需调结构或清理口述，保留作者声音"
+  default_prompt: "使用 $writing-clarity-review 检查这份稿件，指出具体问题和修改动作，先不要重写全文。"
