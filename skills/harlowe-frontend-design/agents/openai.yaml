@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harlowe 前端设计"
+  short_description: "选择项目设计体系，统一设计变量并实测桌面和移动端页面"
+  default_prompt: "使用 $harlowe-frontend-design 读取项目规范，完成页面修改并截图复查。"

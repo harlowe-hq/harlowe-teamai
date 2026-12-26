@@ -9,6 +9,7 @@ Harlowe 团队共享的 AI Skills、工作方法与参考资料。适用于销�
 1. 按工作需要下载安装包：
    - [Harlowelife 品牌与商业 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/guide-harlowelife-commercial.zip)：品牌、产品、销售和内容规范。
    - [Writing Workflow 2.1.0 完整包](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/writing-workflow-2.1.0.zip)：选题、写作、评审、标题和多平台版本；这是多 Skill 合集，按下方专门说明安装。
+   - [前端设计与视觉检查 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/harlowe-frontend-design.zip)：[使用说明](skills/harlowe-frontend-design/SKILL.md) · [TeamAI 界面规范](DESIGN.md)。在目标项目中输入「使用 $harlowe-frontend-design，读取或创建 DESIGN.md，统一设计变量，完成页面后截图复查并修正」。实际截图需要可运行的页面和浏览器。
    - [写作审稿 Skill](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/writing-clarity-review.zip)：按宝玉帖子的方法检查价值、清晰度与作者声音，默认只挑问题、不代写。
 2. 在 AI 工具的 Skills / 技能管理页面，使用“安装”或“导入”入口选择这个 ZIP。不同工具入口不同；支持 ZIP 导入的工具可直接导入，要求文件夹的工具先解压，再选择对应的完整 Skill 文件夹；Writing Workflow 合集按下方专门说明安装。
 3. 安装后按工具提示重新开启会话，发送下面这句话验证：

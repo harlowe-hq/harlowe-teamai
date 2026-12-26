@@ -1,0 +1,30 @@
+:root {
+  --space-050: .25rem;
+  --space-100: .5rem;
+  --space-150: .75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-600: 3rem;
+  --title: 600 1.75rem/2.25rem system-ui, sans-serif;
+  --heading: 600 1.25rem/1.75rem system-ui, sans-serif;
+  --body: 400 1rem/1.5rem system-ui, sans-serif;
+  --meta: 400 .875rem/1.25rem system-ui, sans-serif;
+  --radius: .5rem;
+  --control-min: 2.75rem;
+  --surface: #fff;
+  --ink: #172b4d;
+  --muted: #44546f;
+  --accent: #0c55bf;
+  --line: #dcdfe4;
+  --measure: 72rem;
+  --columns: 4;
+  --edge: var(--space-200);
+  --gutter: var(--space-200);
+}
+@media (min-width: 40rem) {
+  :root { --columns: 8; --edge: var(--space-300); }
+}
+@media (min-width: 64rem) {
+  :root { --columns: 12; --edge: var(--space-400); --gutter: var(--space-300); }
+}
