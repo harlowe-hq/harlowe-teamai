@@ -2,15 +2,21 @@
 
 用 Codex 新建或修改网页时，先统一设计规范，再实际查看手机、平板和电脑上的页面效果。已有品牌和组件库优先沿用。新项目可参考[六套设计体系](references/systems.md)选型。
 
-## 1. 安装到 Codex
+## 1. 优先通过 TeamAI 同步
 
-[下载 ZIP](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/harlowe-frontend-design.zip)，把文件作为附件交给桌面版 Codex，发送下面这句话。
+已接入 TeamAI 的同事，在对应项目中打开 Codex，发送以下指令即可。
 
 ```text
-请将附件中的 harlowe-frontend-design 安装到我的个人 Skills 目录 ~/.agents/skills/harlowe-frontend-design/，保留 agents 和 references，确认 SKILL.md 直接位于该目录下。如果已有同名技能，请先告诉我，不要覆盖。
+/teamai 帮我同步最新团队资源，并确认 harlowe-frontend-design 可用。
 ```
 
-也可以手动解压，把直接包含 SKILL.md 的整个文件夹放进 ~/.agents/skills/。两种方式任选一种。打开目标前端项目，新建会话，输入 `$` 搜索 `harlowe-frontend-design`。若未出现，检查是否多套了一层目录，再重启 Codex。
+也可以在已接入的项目目录运行 `teamai pull`。同步后**重新开启 Codex 会话**，输入 `$` 搜索 `harlowe-frontend-design`。如果找不到，运行 `teamai list skills` 检查同步列表，再用 `teamai doctor` 排查配置。
+
+### 尚未接入 TeamAI
+
+建议先按[团队仓库的接入说明](../../README.md#2-需要自动同步的同事接入-teamai)完成配置，再按上面的方式同步。
+
+如果只想单独安装这个 Skill，可[下载 ZIP](https://github.com/harlowe-hq/harlowe-teamai/raw/refs/heads/main/downloads/harlowe-frontend-design.zip)，解压后将直接包含 `SKILL.md` 的 `harlowe-frontend-design` 文件夹放入 `~/.agents/skills/`，再开启新会话。手动安装的版本需要自行更新。
 
 ## 2. 复制示例到目标项目
 
